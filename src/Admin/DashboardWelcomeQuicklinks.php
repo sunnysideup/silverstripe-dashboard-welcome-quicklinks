@@ -2,10 +2,12 @@
 
 namespace Sunnysideup\DashboardWelcomeQuicklinks\Admin;
 
+use InvalidArgumentException;
 use Override;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Model\ArrayData;
 use Psr\SimpleCache\CacheInterface;
+use RuntimeException;
 use SilverStripe\Admin\LeftAndMain;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Config;
@@ -65,7 +67,7 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
     {
         $actionTypes = Config::inst()->get(static::class, 'action_types');
         if (! in_array($phrase, $actionTypes, true)) {
-            user_error('Phrase must be one of ' . implode(', ', $actionTypes) . '', E_USER_ERROR);
+            throw new InvalidArgumentException('Phrase must be one of ' . implode(', ', $actionTypes) . '');
         }
 
         $phrase = Config::inst()->get(static::class, $phrase . '_phrase');
@@ -207,7 +209,7 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
             foreach ($shortcuts as $groupCode => $groupDetails) {
                 $count++;
                 if ($count > 100) {
-                    user_error('Too many groups. Please check your providers.', E_USER_ERROR);
+                    throw new RuntimeException('Too many groups. Please check your providers.');
                 }
                 $colour = '';
                 if (! empty($groupDetails['Colour'])) {
@@ -230,7 +232,7 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
                 foreach ($items as $pos => $entry) {
                     $foreachCount++;
                     if ($foreachCount > 100) {
-                        user_error('Too many items in group ' . $groupCode . '. Please check your providers.', E_USER_ERROR);
+                        throw new RuntimeException('Too many items in group ' . $groupCode . '. Please check your providers.');
                     }
                     if (! empty($entry['Link']) && class_exists($entry['Link'])) {
                         $obj = Injector::inst()->get($entry['Link']);
