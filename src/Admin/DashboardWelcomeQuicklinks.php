@@ -21,6 +21,7 @@ use Sunnysideup\DashboardWelcomeQuicklinks\Interfaces\DashboardWelcomeQuicklinks
 
 /**
  * Class \Sunnysideup\DashboardWelcomeQuicklinks\Admin\DashboardWelcomeQuicklinks
+ *
  */
 class DashboardWelcomeQuicklinks extends LeftAndMain
 {
