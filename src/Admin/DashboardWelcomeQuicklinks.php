@@ -390,9 +390,8 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
         $html = preg_replace('/\s+/', ' ', $html);
         if ($isInsideLink) {
             return $html;
-        } else {
-            return LiteralField::create($name, $html);
         }
+        return LiteralField::create($name, $html);
     }
 
     /**
