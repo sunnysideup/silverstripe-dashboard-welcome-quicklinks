@@ -263,6 +263,7 @@ class DefaultDashboardProvider implements DashboardWelcomeQuicklinksProvider
                     $count = 0;
                     foreach ($mas as $model => $title) {
                         $count++;
+                        $modelTab = $model;
                         if (is_array($title)) {
                             $model = $title['dataClass'] ?? $model;
                             $title = $title['title'];
@@ -319,7 +320,7 @@ class DefaultDashboardProvider implements DashboardWelcomeQuicklinksProvider
                             }
 
                             if (! $link) {
-                                $link = $ma->getLinkForModelTab($model);
+                                $link = $ma->getLinkForModelTab($modelTab);
                             }
 
                             $titleContainsObjectCount = strpos((string) $title, ' (' . $objectCount . ')');
