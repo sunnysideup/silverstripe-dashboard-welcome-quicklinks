@@ -199,12 +199,9 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
         if (count($shortcuts) > 0) {
             $html = '<div class="grid-wrapper">';
 
-            usort(
+            uasort(
                 $shortcuts,
-                function ($a, $b) {
-                    $b['SortOrder'] ?? 0;
-                    $a['SortOrder'] ?? 0;
-                }
+                fn($a, $b) => ($a['SortOrder'] ?? 0) <=> ($b['SortOrder'] ?? 0)
             );
             $count = 0;
             foreach ($shortcuts as $groupCode => $groupDetails) {
@@ -331,13 +328,13 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
 
     protected function makeShortCut(array $entry, ?bool $isInsideLink = false): LiteralField|string
     {
-        $title = (string) $entry['Title'];
+        $title = htmlspecialchars((string) $entry['Title'], ENT_QUOTES);
         $tooltip = (string) ($entry['Tooltip'] ?? '');
         if ($title === '+') {
             $tooltip = 'Add new item';
         }
 
-        $link = (string) $entry['Link'];
+        $link = htmlspecialchars((string) ($entry['Link'] ?? ''), ENT_QUOTES);
         $onclick = (string) ($entry['OnClick'] ?? '');
         $script = (string) ($entry['Script'] ?? '');
         $class = (string) ($entry['Class'] ?? '');
@@ -345,7 +342,7 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
         $target = (string) ($entry['Target'] ?? '');
         $insideLink = (array) ($entry['InsideLink'] ?? []);
 
-        $name = preg_replace('#[\W_]+#u', '', $title);
+        $name = preg_replace('#[\W_]+#u', '', (string) $entry['Title']);
         $html = '';
         if ($onclick !== '' && $onclick !== '0') {
             $onclick = ' onclick="' . $onclick . '"';
@@ -375,7 +372,7 @@ class DashboardWelcomeQuicklinks extends LeftAndMain
             $insideLinkHTML = $this->makeShortCut($insideLink, true);
         }
 
-        $target = ' target="' . $target . '"';
+        $target = ' target="' . htmlspecialchars($target, ENT_QUOTES) . '"';
         if ($tooltip !== '') {
             $tooltip = 'title="' . htmlspecialchars($tooltip, ENT_QUOTES) . '"';
         }

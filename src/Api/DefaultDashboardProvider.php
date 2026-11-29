@@ -264,8 +264,8 @@ class DefaultDashboardProvider implements DashboardWelcomeQuicklinksProvider
                     foreach ($mas as $model => $title) {
                         $count++;
                         if (is_array($title)) {
-                            $title = $title['title'];
                             $model = $title['dataClass'] ?? $model;
+                            $title = $title['title'];
                         }
 
                         if (! class_exists($model)) {
