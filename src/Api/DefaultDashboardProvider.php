@@ -45,9 +45,7 @@ class DefaultDashboardProvider implements DashboardWelcomeQuicklinksProvider
         $this->addMeLinks();
         $this->addCacheLinks();
 
-        $links = DashboardWelcomeQuicklinks::get_links();
-
-        return $links;
+        return DashboardWelcomeQuicklinks::get_links();
     }
 
     private static $model_admins_to_skip = [

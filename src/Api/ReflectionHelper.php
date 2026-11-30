@@ -25,7 +25,7 @@ class ReflectionHelper
         $reflectionClass = new ReflectionClass($className);
 
         // Get the protected property
-        $property = $reflectionClass->getProperty($propertyName);
+        $reflectionClass->getProperty($propertyName);
 
         // Set the value of the protected property
         return new $className();
